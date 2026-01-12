@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: quarkus-zarf-app
+  namespace: quarkus-zarf-app
   labels:
     app: quarkus-zarf-app
 spec:

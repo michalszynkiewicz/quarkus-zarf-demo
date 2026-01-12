@@ -1,0 +1,14 @@
+apiVersion: uds.dev/v1alpha1
+kind: Package
+metadata:
+  name: quarkus-zarf-app
+  namespace: quarkus-zarf-app
+spec:
+  network:
+    expose:
+      - service: quarkus-zarf-app
+        selector:
+          app: quarkus-zarf-app
+        gateway: tenant
+        host: quarkus-zarf-app
+        port: 8080

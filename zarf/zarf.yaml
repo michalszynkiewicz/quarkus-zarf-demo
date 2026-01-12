@@ -16,5 +16,7 @@ components:
     manifests:
       - name: app
         files:
+          - manifests/namespace.yaml
           - manifests/deployment.yaml
           - manifests/service.yaml
+          - manifests/uds-package.yaml
