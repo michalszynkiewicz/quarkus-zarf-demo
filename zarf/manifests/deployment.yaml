@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-zarf-app
+  labels:
+    app: quarkus-zarf-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quarkus-zarf-app
+  template:
+    metadata:
+      labels:
+        app: quarkus-zarf-app
+    spec:
+      containers:
+        - name: app
+          image: quarkus-zarf-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_COLOR
+              value: "{{ .Values.color }}"
+          readinessProbe:
+            httpGet:
+              path: /api/hello
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/hello
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30

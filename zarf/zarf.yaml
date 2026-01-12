@@ -1,0 +1,20 @@
+kind: ZarfPackageConfig
+metadata:
+  name: quarkus-zarf-app
+  description: "Quarkus demo app with configurable color and JWT display"
+  version: "1.0.0"
+
+values:
+  files:
+    - values.yaml
+
+components:
+  - name: quarkus-app
+    required: true
+    images:
+      - "quarkus-zarf-app:latest"
+    manifests:
+      - name: app
+        files:
+          - manifests/deployment.yaml
+          - manifests/service.yaml
