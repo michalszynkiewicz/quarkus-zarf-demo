@@ -15,6 +15,7 @@ components:
       - "quarkus-zarf-app:latest"
     manifests:
       - name: app
+        template: true
         files:
           - manifests/namespace.yaml
           - manifests/deployment.yaml
