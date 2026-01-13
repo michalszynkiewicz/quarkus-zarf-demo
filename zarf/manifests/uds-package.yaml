@@ -9,13 +9,12 @@ spec:
       - service: quarkus-zarf-app
         selector:
           app: quarkus-zarf-app
-        gateway: tenant
         host: quarkus-zarf-app
         port: 8080
   sso:
     - name: quarkus zarf app sso
       clientId: quarkus-zarf-client
       redirectUris:
-        - "*"
+        - "https://quarkus-zarf-app.uds.dev/*"
       enableAuthserviceSelector:
         app: quarkus-zarf-app
