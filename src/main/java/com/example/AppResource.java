@@ -4,6 +4,7 @@ import java.util.Base64;
 import java.util.Map;
 import java.util.Optional;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
@@ -11,6 +12,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+import org.jboss.logging.Logger;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,10 +20,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @Path("/api")
 public class AppResource {
 
+    private static final Logger LOG = Logger.getLogger(AppResource.class);
+
     @ConfigProperty(name = "app.color", defaultValue = "steelblue")
     String color;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    @Inject
+    ObjectMapper objectMapper;
 
     @GET
     @Path("/hello")
@@ -62,6 +67,7 @@ public class AppResource {
             Map<String, Object> claims = objectMapper.readValue(payload, new TypeReference<>() {});
             return Optional.of(claims);
         } catch (Exception e) {
+            LOG.debug("Failed to decode JWT token", e);
             return Optional.empty();
         }
     }
