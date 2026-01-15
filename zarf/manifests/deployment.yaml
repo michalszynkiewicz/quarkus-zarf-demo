@@ -27,13 +27,13 @@ spec:
               value: "{{ .Values.color }}"
           readinessProbe:
             httpGet:
-              path: /api/hello
+              path: /health
               port: 8080
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /api/hello
+              path: /health
               port: 8080
             initialDelaySeconds: 10
             periodSeconds: 30
