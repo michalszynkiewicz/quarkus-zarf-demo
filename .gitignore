@@ -50,3 +50,6 @@ nb-configuration.xml
 
 
 zarf/*.zst
+
+# Init dependencies
+.init/

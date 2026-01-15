@@ -3,5 +3,5 @@
  ./mvnw clean package &&
  docker build -f src/main/docker/Dockerfile.jvm -t quarkus-zarf-app . &&
  pushd zarf &&
- zarf package create --features "values=true" --confirm &&
- /home/michal/work/zarf/zarf package deploy zarf-package-*.tar.zst --features "values=true" --confirm ; popd
+ ${LOCAL_ZARF_PATH}/zarf package create --features "values=true" --confirm &&
+ ${LOCAL_ZARF_PATH}/zarf package deploy zarf-package-*.tar.zst --features "values=true" --confirm ; popd
