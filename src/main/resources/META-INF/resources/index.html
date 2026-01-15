@@ -13,7 +13,7 @@
     </div>
     <div class="card" id="token-card">
         <h2>Token Claims</h2>
-        <div id="token-content" class="not-authenticated">Not implemented yet</div>
+        <div id="token-content" class="not-authenticated">Checking authentication...</div>
     </div>
     <script>
         fetch('/api/color')
@@ -27,7 +27,22 @@
                 console.error('Failed to fetch color:', err);
             });
 
-
+        fetch('/api/token')
+            .then(res => res.json())
+            .then(data => {
+                const content = document.getElementById('token-content');
+                if (data.authenticated && data.claims) {
+                    content.className = 'token-claims';
+                    content.textContent = JSON.stringify(data.claims, null, 2);
+                } else {
+                    content.className = 'not-authenticated';
+                    content.textContent = 'Not authenticated';
+                }
+            })
+            .catch(err => {
+                document.getElementById('token-content').textContent = 'Error fetching token';
+                console.error('Failed to fetch token:', err);
+            });
     </script>
 </body>
 </html>
