@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INIT_DIR="$SCRIPT_DIR/.init"
 IDENTITY_CONFIG_DIR="$INIT_DIR/uds-identity-config"
 
-uds deploy k3d-core-demo:0.58.1
+uds deploy k3d-core-demo:0.61.1
 
 # Clone uds-identity-config if not already present
 if [ ! -d "$IDENTITY_CONFIG_DIR" ]; then
